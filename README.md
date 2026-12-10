@@ -11,7 +11,8 @@ Script post-install Proxmox VE 8 (bookworm) / 9 (trixie).
 2. **apt update + full-upgrade** (non-interaktif, config lama dipertahankan)
 3. **Matikan swap**: `swapoff -a` + baris swap di `/etc/fstab` dikomentari
 4. **LVM**: hapus storage `local-lvm` + LV `pve/data` & `pve/swap`,
-   lalu `pve/root` diperbesar ke 100% sisa VG (filesystem ikut di-resize, ext4/xfs)
+   lalu `pve/root` diperbesar ke 100% sisa VG (filesystem ikut di-resize, ext4/xfs).
+   Storage `local` otomatis diberi content `images` + `rootdir` supaya bisa menyimpan disk VM/CT.
 
 File yang diubah di-backup ke `/root/pve-postinstall-backup-<tanggal>/`.
 
@@ -35,5 +36,4 @@ Opsi lain: `--no-repo`, `--no-upgrade`, `--no-swap`.
 - Kalau sudah pernah dijalankan (local-lvm sudah tidak ada), tidak ada yang diubah
 
 > ⚠️ Menghapus `local-lvm` menghapus **semua data** di storage itu. Jalankan di server baru.
-> Setelah ini disk VM disimpan di storage `local` (`/var/lib/vz`); tambahkan content `images`
-> di storage `local` (Datacenter > Storage) atau pakai `create-templates.sh` dari repo template-pve-auto.
+> Setelah ini disk VM/CT disimpan di storage `local` (`/var/lib/vz`).

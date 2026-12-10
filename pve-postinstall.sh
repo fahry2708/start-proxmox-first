@@ -6,7 +6,8 @@
 #   2. apt update + full-upgrade
 #   3. Matikan swap (swapoff + nonaktifkan di /etc/fstab)
 #   4. Hapus storage local-lvm + LV pve/data & pve/swap,
-#      lalu perbesar pve/root ke 100% sisa VG (resize filesystem otomatis)
+#      lalu perbesar pve/root ke 100% sisa VG (resize filesystem otomatis),
+#      storage "local" diberi content images + rootdir untuk disk VM/CT
 #
 # Pemakaian (sebagai root di host Proxmox):
 #   bash pve-postinstall.sh                     # interaktif, konfirmasi sebelum hapus LVM
@@ -210,6 +211,15 @@ if [ "$DO_LVM" = 1 ]; then
         warn "Tidak ada ruang kosong di VG $VG"
       fi
       run systemctl daemon-reload
+
+      # local-lvm hilang -> storage "local" dipakai untuk disk VM & CT
+      lc=$(awk '$1 ~ /:$/ {cur=$2} cur=="local" && $1=="content" {print $2}' /etc/pve/storage.cfg)
+      add=""
+      for c in images rootdir; do [[ ",$lc," == *",$c,"* ]] || add="$add,$c"; done
+      if [ -n "$add" ]; then
+        echo "    tambah content${add//,/ } ke storage local"
+        run pvesm set local --content "${lc}${add}"
+      fi
     else
       warn "Langkah LVM dibatalkan"
     fi
