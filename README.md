@@ -16,7 +16,29 @@ Script post-install Proxmox VE 8 (bookworm) / 9 (trixie).
 
 File yang diubah di-backup ke `/root/pve-postinstall-backup-<tanggal>/`.
 
-## Pemakaian
+## Perintah untuk Proxmox baru
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/fahry2708/start-proxmox-first/main/pve-postinstall.sh) --mirror http://mr.heru.id
+```
+
+Opsi mirror Debian (pilih salah satu):
+
+| Mirror | Opsi |
+|---|---|
+| mr.heru.id | `--mirror http://mr.heru.id` |
+| mirror.sg.gs | `--mirror http://mirror.sg.gs` |
+
+Contoh pakai mirror.sg.gs:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/fahry2708/start-proxmox-first/main/pve-postinstall.sh) --mirror http://mirror.sg.gs
+```
+
+Tambahkan `--dry-run` di akhir untuk melihat rencana tanpa mengubah apa pun.
+Tanpa `--mirror`, mirror Debian yang sudah ada tidak diubah.
+
+## Pemakaian (clone repo)
 
 ```bash
 bash pve-postinstall.sh --dry-run                    # lihat rencana dulu
